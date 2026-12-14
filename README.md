@@ -5,12 +5,18 @@
 ## Запуск
 Python 3.11–3.13 (проверено на 3.13). Поместите `train.csv`, `val.csv`, `test.csv` в папку `data/` или используйте исходный ZIP.
 
+### Запуск в Windows (PowerShell)
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python main.py --data data --output answer.csv
 ```
+
+После завершения обучения в корневой папке проекта
+будет создан файл `answer.csv` с предсказаниями
+для всех 3349 диалогов тестовой выборки.
 
 Аргумент `--data` также принимает путь к ZIP. Модель обучается при каждом запуске. Итоговый CSV содержит `chat_id,target_price`; при чтении идентификаторы сохраняются строками. Код проверяет заголовок, порядок и уникальность идентификаторов, отсутствие пустых ответов.
 
